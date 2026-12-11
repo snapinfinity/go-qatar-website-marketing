@@ -3,8 +3,9 @@
 import { useState } from "react";
 import { m } from "framer-motion";
 import AnimateIn, { StaggerContainer, StaggerItem } from "@/components/ui/AnimateIn";
+import { toast } from "@/components/ui/Toast";
 
-type Status = "idle" | "loading" | "success" | "error";
+type Status = "idle" | "loading";
 
 const USE_CASES = [
   {
@@ -77,7 +78,6 @@ export default function BusinessAPISection() {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
-  const [serverMsg, setServerMsg] = useState("");
 
   function validate() {
     const e: Record<string, string> = {};
@@ -94,7 +94,7 @@ export default function BusinessAPISection() {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const errs = validate();
-    if (Object.keys(errs).length > 0) { setErrors(errs); return; }
+    if (Object.keys(errs).length > 0) { setErrors(errs); toast.warning(Object.values(errs).join(" ")); return; }
     setErrors({});
     setStatus("loading");
 
@@ -120,16 +120,17 @@ export default function BusinessAPISection() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setStatus("error");
-        setServerMsg(data.error || "Something went wrong.");
+        toast.error(data.error || "Something went wrong. Please try again.");
       } else {
-        setStatus("success");
+        toast.success(`Inquiry received. We'll reply to ${form.email.trim()} within 1 business day.`);
+        setForm({ company: "", name: "", email: "", useCase: "", volume: "", message: "" });
       }
     } catch {
-      setStatus("error");
-      setServerMsg("Network error — please try again.");
+      toast.error("Network error. Check your connection and try again.");
+    } finally {
+      setStatus("idle");
     }
   }
 
@@ -227,20 +228,6 @@ export default function BusinessAPISection() {
 
           {/* Right — Form */}
           <div className="lg:col-span-3 bg-white/[0.03] border border-white/[0.07] rounded-2xl p-6 sm:p-8">
-            {status === "success" ? (
-              <div className="text-center py-10">
-                <div className="w-16 h-16 rounded-full bg-brand/30 border border-brand-light/30 flex items-center justify-center mx-auto mb-5">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="#E8A0B0">
-                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                  </svg>
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2">Inquiry received!</h3>
-                <p className="text-white/50 text-sm max-w-xs mx-auto">
-                  We&apos;ll review your requirements and get back to you at{" "}
-                  <span className="text-white/70">{form.email}</span> within 1 business day.
-                </p>
-              </div>
-            ) : (
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                 <h3 className="text-xl font-bold text-white mb-1">Request API Access</h3>
                 <p className="text-white/40 text-sm mb-6">Tell us about your project and we&apos;ll get back to you with a custom proposal.</p>
@@ -345,15 +332,6 @@ export default function BusinessAPISection() {
                   </div>
                 </div>
 
-                {/* Server error */}
-                {status === "error" && serverMsg && (
-                  <div className="flex items-start gap-3 bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#f87171" className="flex-shrink-0 mt-0.5">
-                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
-                    </svg>
-                    <p className="text-red-400 text-sm">{serverMsg}</p>
-                  </div>
-                )}
 
                 <button
                   type="submit"
@@ -373,7 +351,6 @@ export default function BusinessAPISection() {
                   )}
                 </button>
               </form>
-            )}
           </div>
         </AnimateIn>
       </div>

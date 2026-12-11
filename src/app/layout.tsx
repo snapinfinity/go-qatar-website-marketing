@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Jost } from "next/font/google";
 import { GoogleTagManager } from "@next/third-parties/google";
 import MotionProvider from "@/components/ui/MotionProvider";
+import Toaster from "@/components/ui/Toast";
 import "./globals.css";
 
 const jost = Jost({
@@ -116,7 +117,10 @@ export default function RootLayout({
     <html lang="en" className={jost.variable}>
       <GoogleTagManager gtmId={GTM_ID} />
       <body className="bg-background text-white antialiased">
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          {children}
+          <Toaster />
+        </MotionProvider>
       </body>
     </html>
   );

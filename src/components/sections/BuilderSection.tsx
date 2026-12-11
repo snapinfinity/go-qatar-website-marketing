@@ -3,6 +3,7 @@
 import { useState } from "react";
 import AnimateIn from "@/components/ui/AnimateIn";
 import SectionLabel from "@/components/ui/SectionLabel";
+import { toast } from "@/components/ui/Toast";
 
 // Options mirror the Builder form in the Go Qatar app.
 const TYPES = [
@@ -25,10 +26,11 @@ const chip = (on: boolean) =>
     on ? "bg-brand/40 border-brand-light/50 text-white" : "bg-white/[0.03] border-white/10 text-white/60 hover:text-white"
   }`;
 
-type Status = "idle" | "loading" | "success" | "error";
-
 // In form order, so the first invalid one is the one the user reaches first.
 const REQUIRED = ["project", "description", "name", "email"] as const;
+const LABELS: Record<(typeof REQUIRED)[number], string> = {
+  project: "project name", description: "description", name: "full name", email: "email",
+};
 
 function Step({ n, title, hint, children }: { n: number; title: string; hint?: string; children: React.ReactNode }) {
   return (
@@ -44,14 +46,14 @@ function Step({ n, title, hint, children }: { n: number; title: string; hint?: s
 }
 
 export default function BuilderSection() {
-  const [form, setForm] = useState({
+  const empty = {
     type: "Mobile app", project: "", description: "", budget: "", timeline: "",
     design: DESIGNS[0], name: "", mobile: "", email: "",
-  });
+  };
+  const [form, setForm] = useState(empty);
   const [features, setFeatures] = useState<string[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [status, setStatus] = useState<Status>("idle");
-  const [serverMsg, setServerMsg] = useState("");
+  const [sending, setSending] = useState(false);
 
   const set = (k: keyof typeof form) => (v: string) => {
     setForm((f) => ({ ...f, [k]: v }));
@@ -78,14 +80,17 @@ export default function BuilderSection() {
     e.preventDefault();
     const errs = validate();
     setErrors(errs);
-    const first = REQUIRED.find((k) => errs[k]);
-    if (first) {
+    const bad = REQUIRED.filter((k) => errs[k]);
+    if (bad.length) {
+      const list = bad.map((k) => LABELS[k]);
+      toast.warning(`Please check your ${list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list.at(-1)}` : list[0]}.`);
+      const first = bad[0];
       const el = document.getElementById(`builder-${first}`);
       el?.scrollIntoView({ behavior: "smooth", block: "center" });
       el?.focus({ preventScroll: true });
       return;
     }
-    setStatus("loading");
+    setSending(true);
 
     const message = [
       `Project: ${form.project.trim()}`,
@@ -111,14 +116,18 @@ export default function BuilderSection() {
           message,
         }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setStatus("error");
-        setServerMsg(data.error || "Something went wrong.");
-      } else setStatus("success");
+        toast.error(data.error || "Something went wrong. Please try again.");
+      } else {
+        toast.success(`Request sent. We've emailed ${form.email.trim()} a confirmation and will reply with a plan and a quote.`);
+        setForm(empty);
+        setFeatures([]);
+      }
     } catch {
-      setStatus("error");
-      setServerMsg("Network error — please try again.");
+      toast.error("Network error. Check your connection and try again.");
+    } finally {
+      setSending(false);
     }
   }
 
@@ -130,7 +139,6 @@ export default function BuilderSection() {
     "aria-describedby": errors[k] ? `builder-${k}-error` : undefined,
     className: `${inputClass} mt-1 ${errors[k] ? "border-red-400/70" : ""}`,
   });
-  const errorCount = Object.keys(errors).length;
 
   return (
     <section id="builder" className="py-24 relative overflow-clip">
@@ -162,12 +170,6 @@ export default function BuilderSection() {
         </AnimateIn>
 
         <AnimateIn delay={100} className="min-w-0">
-          {status === "success" ? (
-            <div className="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-10 text-center" role="status">
-              <h3 className="text-2xl font-bold text-white mb-2">Request sent</h3>
-              <p className="text-white/55">Thanks, {form.name.trim()}. We&apos;ll email {form.email.trim()} with a plan and a quote.</p>
-            </div>
-          ) : (
             <form onSubmit={handleSubmit} noValidate className="rounded-2xl bg-white/[0.03] border border-white/[0.08] p-6 sm:p-8 space-y-8">
               <Step n={1} title="What do you need?">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -249,19 +251,12 @@ export default function BuilderSection() {
                 </div>
               </Step>
 
-              {errorCount > 0 && (
-                <p className="text-red-400 text-sm" role="alert">
-                  {errorCount === 1 ? "1 field needs" : `${errorCount} fields need`} your attention above.
-                </p>
-              )}
-              {status === "error" && <p className="text-red-400 text-sm" role="alert">{serverMsg}</p>}
 
-              <button type="submit" disabled={status === "loading"}
+              <button type="submit" disabled={sending}
                 className="w-full py-3.5 rounded-2xl bg-brand hover:bg-brand-deep disabled:opacity-60 text-white font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                {status === "loading" ? "Sending…" : "Send request"}
+                {sending ? "Sending…" : "Send request"}
               </button>
             </form>
-          )}
         </AnimateIn>
       </div>
     </section>

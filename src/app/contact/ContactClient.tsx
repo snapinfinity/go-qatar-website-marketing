@@ -3,9 +3,10 @@
 import { useState, useEffect } from "react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { toast } from "@/components/ui/Toast";
 
 type Tab = "contact" | "feedback" | "help";
-type Status = "idle" | "loading" | "success" | "error";
+type Status = "idle" | "loading";
 
 const TABS: { id: Tab; label: string; icon: React.ReactNode }[] = [
   {
@@ -103,7 +104,6 @@ export default function ContactClient() {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
-  const [serverMsg, setServerMsg] = useState("");
 
   // Read ?tab= from URL on mount
   useEffect(() => {
@@ -119,9 +119,7 @@ export default function ContactClient() {
     else if (tab === "help")
       setForm((f) => ({ ...f, category: "Support Request" }));
     else setForm((f) => ({ ...f, category: "General Inquiry" }));
-    setStatus("idle");
     setErrors({});
-    setServerMsg("");
   }, [tab]);
 
   function validate() {
@@ -141,6 +139,7 @@ export default function ContactClient() {
     const errs = validate();
     if (Object.keys(errs).length > 0) {
       setErrors(errs);
+      toast.warning(Object.values(errs).join(" "));
       return;
     }
     setErrors({});
@@ -161,12 +160,11 @@ export default function ContactClient() {
           message: form.message.trim(),
         }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setStatus("error");
-        setServerMsg(data.error || "Something went wrong. Please try again.");
+        toast.error(data.error || "Something went wrong. Please try again.");
       } else {
-        setStatus("success");
+        toast.success(`Message sent. We'll get back to you at ${form.email.trim()} within 24 hours.`);
         setForm({
           name: "",
           email: "",
@@ -178,8 +176,9 @@ export default function ContactClient() {
         });
       }
     } catch {
-      setStatus("error");
-      setServerMsg("Network error. Please check your connection.");
+      toast.error("Network error. Check your connection and try again.");
+    } finally {
+      setStatus("idle");
     }
   }
 
@@ -285,26 +284,6 @@ export default function ContactClient() {
             </div>
           )}
 
-          {status === "success" ? (
-            <div className="text-center py-12">
-              <div className="w-16 h-16 rounded-full bg-brand/30 border border-brand-light/30 flex items-center justify-center mx-auto mb-5">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="#E8A0B0">
-                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                </svg>
-              </div>
-              <h3 className="text-xl font-bold text-white mb-2">Message sent!</h3>
-              <p className="text-white/50 text-sm mb-6">
-                We&apos;ve received your message and will get back to you at{" "}
-                <span className="text-white/70">{form.email || "your email"}</span> within 24 hours.
-              </p>
-              <button
-                onClick={() => setStatus("idle")}
-                className="px-6 py-2.5 bg-white/[0.06] border border-white/10 rounded-xl text-white/70 text-sm hover:bg-white/[0.09] transition-all"
-              >
-                Send another message
-              </button>
-            </div>
-          ) : (
             <form onSubmit={handleSubmit} className="space-y-5" noValidate>
               {/* Name + Email row */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -416,15 +395,6 @@ export default function ContactClient() {
                 </div>
               </FormField>
 
-              {/* Server error */}
-              {status === "error" && serverMsg && (
-                <div className="flex items-start gap-3 bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#f87171" className="flex-shrink-0 mt-0.5">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
-                  </svg>
-                  <p className="text-red-400 text-sm">{serverMsg}</p>
-                </div>
-              )}
 
               {/* Rate limit notice */}
               <p className="text-white/25 text-xs">
@@ -453,7 +423,6 @@ export default function ContactClient() {
                 )}
               </button>
             </form>
-          )}
         </div>
 
         {/* Direct contact info */}
