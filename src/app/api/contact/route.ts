@@ -12,6 +12,9 @@ function getClientIp(req: NextRequest): string {
   );
 }
 
+const esc = (v: string) =>
+  v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
 function createTransporter() {
   return nodemailer.createTransport({
     host: "smtp.gmail.com",
@@ -93,21 +96,21 @@ export async function POST(req: NextRequest) {
 <body style="font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px;">
   <div style="max-width: 560px; margin: 0 auto; background: #1a1a1a; border-radius: 12px; overflow: hidden;">
     <div style="background: #292827; padding: 20px 24px; border-bottom: 1px solid rgba(255,255,255,0.1);">
-      <h2 style="margin: 0; color: #E8A0B0; font-size: 18px;">Go Qatar — ${categoryLabel}</h2>
+      <h2 style="margin: 0; color: #E8A0B0; font-size: 18px;">Go Qatar — ${esc(categoryLabel)}</h2>
     </div>
     <div style="padding: 24px;">
       <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
         <tr>
           <td style="color:#999; font-size:12px; padding: 6px 0; width:80px;">From</td>
-          <td style="color:#fff; font-size:14px; padding: 6px 0;">${name} &lt;${email}&gt;</td>
+          <td style="color:#fff; font-size:14px; padding: 6px 0;">${esc(name)} &lt;${esc(email)}&gt;</td>
         </tr>
         <tr>
           <td style="color:#999; font-size:12px; padding: 6px 0;">Category</td>
-          <td style="color:#E8A0B0; font-size:14px; padding: 6px 0; font-weight:600;">${categoryLabel}</td>
+          <td style="color:#E8A0B0; font-size:14px; padding: 6px 0; font-weight:600;">${esc(categoryLabel)}</td>
         </tr>
         <tr>
           <td style="color:#999; font-size:12px; padding: 6px 0;">Subject</td>
-          <td style="color:#fff; font-size:14px; padding: 6px 0;">${subjectLine}</td>
+          <td style="color:#fff; font-size:14px; padding: 6px 0;">${esc(subjectLine)}</td>
         </tr>
         <tr>
           <td style="color:#999; font-size:12px; padding: 6px 0;">IP</td>
@@ -115,7 +118,7 @@ export async function POST(req: NextRequest) {
         </tr>
       </table>
       <div style="background:#2C2C2E; border-radius:8px; padding:16px;">
-        <p style="color:#e0e0e0; font-size:14px; line-height:1.7; margin:0; white-space:pre-wrap;">${message.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
+        <p style="color:#e0e0e0; font-size:14px; line-height:1.7; margin:0; white-space:pre-wrap;">${esc(message)}</p>
       </div>
     </div>
     <div style="padding:12px 24px; background:#111; border-top:1px solid rgba(255,255,255,0.06);">
