@@ -37,16 +37,76 @@ const features = [
   {
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z" />
+        <path d="M12 10.9c-.61 0-1.1.49-1.1 1.1s.49 1.1 1.1 1.1c.61 0 1.1-.49 1.1-1.1s-.49-1.1-1.1-1.1zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm2.19 12.19L6 18l3.81-8.19L18 6l-3.81 8.19z" />
       </svg>
     ),
-    title: "Qatar News",
-    description: "Qatar's latest from Al Jazeera, Gulf Times, Doha News and more, across nine categories.",
+    title: "Prayer Times & Qibla",
+    description:
+      "Today's five prayers with a countdown to the next, Adhan reminders that work with the app closed, and a Qibla compass.",
+    color: "from-teal-500/10 to-teal-500/5",
+    border: "border-teal-500/15",
+    iconColor: "text-teal-400",
+    iconBg: "bg-teal-500/10",
+    glow: "rgba(20,184,166,0.12)",
+  },
+  {
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zm-4.5-9L2 6v2h19V6l-9.5-5z" />
+      </svg>
+    ),
+    title: "Mosque Finder",
+    description:
+      "The nearest mosques with their blue-plate address and directions. Filter for Friday or Eid prayers and see when to leave.",
+    color: "from-orange-500/10 to-orange-500/5",
+    border: "border-orange-500/15",
+    iconColor: "text-orange-400",
+    iconBg: "bg-orange-500/10",
+    glow: "rgba(249,115,22,0.12)",
+  },
+  {
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z" />
+      </svg>
+    ),
+    title: "Weather & Air",
+    description:
+      "Hour-by-hour and 7-day forecasts, air quality and dust, and the best time to be outside today.",
     color: "from-sky-500/10 to-sky-500/5",
     border: "border-sky-500/15",
     iconColor: "text-sky-400",
     iconBg: "bg-sky-500/10",
     glow: "rgba(14,165,233,0.12)",
+  },
+  {
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19 3H5L2 9l10 12L22 9l-3-6zM9.62 8l1.5-3h1.76l1.5 3H9.62zM11 10v6.68L5.44 10H11zm2 0h5.56L13 16.68V10zm6.26-2h-2.65l-1.5-3h2.65l1.5 3zM6.24 5h2.65l-1.5 3H4.74l1.5-3z" />
+      </svg>
+    ),
+    title: "Gold Rate",
+    description:
+      "Today's 24K, 22K, 21K and 18K gold prices in QAR, a calculator for what your gold is worth, and the price trend.",
+    color: "from-amber-500/10 to-amber-500/5",
+    border: "border-amber-500/15",
+    iconColor: "text-amber-400",
+    iconBg: "bg-amber-500/10",
+    glow: "rgba(245,158,11,0.12)",
+  },
+  {
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z" />
+      </svg>
+    ),
+    title: "Qatar News",
+    description: "Qatar's latest from Al Jazeera, Gulf Times, Doha News and more, across nine categories.",
+    color: "from-indigo-500/10 to-indigo-500/5",
+    border: "border-indigo-500/15",
+    iconColor: "text-indigo-400",
+    iconBg: "bg-indigo-500/10",
+    glow: "rgba(99,102,241,0.12)",
   },
   {
     icon: (
@@ -65,31 +125,32 @@ const features = [
   {
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
       </svg>
     ),
-    title: "Favourites & Sign-in",
+    title: "Cheap Flights",
     description:
-      "Sign in with Google or Apple to save places and sync them across devices — or continue as a guest.",
-    color: "from-rose-500/10 to-rose-500/5",
-    border: "border-rose-500/15",
-    iconColor: "text-rose-400",
-    iconBg: "bg-rose-500/10",
-    glow: "rgba(244,63,94,0.12)",
+      "Search flights from Doha and compare fares from hundreds of airlines and travel sites with Skyscanner.",
+    color: "from-blue-500/10 to-blue-500/5",
+    border: "border-blue-500/15",
+    iconColor: "text-blue-400",
+    iconBg: "bg-blue-500/10",
+    glow: "rgba(59,130,246,0.12)",
   },
   {
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6C7.8 12.16 7 10.63 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z" />
+        <path d="M19.77 7.23l.01-.01-3.72-3.72L15 4.56l2.11 2.11c-.94.36-1.61 1.26-1.61 2.33 0 1.38 1.12 2.5 2.5 2.5.36 0 .69-.08 1-.21v7.21c0 .55-.45 1-1 1s-1-.45-1-1V14c0-1.1-.9-2-2-2h-1V5c0-1.1-.9-2-2-2H6c-1.1 0-2 .9-2 2v16h10v-7.5h1.5v5c0 1.38 1.12 2.5 2.5 2.5s2.5-1.12 2.5-2.5V9c0-.69-.28-1.32-.73-1.77zM12 10H6V5h6v5zm6 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z" />
       </svg>
     ),
-    title: "Suggestions & Feedback",
-    description: "Suggest a feature and follow it from Submitted to In Review to Resolved.",
-    color: "from-amber-500/10 to-amber-500/5",
-    border: "border-amber-500/15",
-    iconColor: "text-amber-400",
-    iconBg: "bg-amber-500/10",
-    glow: "rgba(245,158,11,0.12)",
+    title: "Petrol Stations",
+    description:
+      "The nearest Woqod stations with their address, directions and a one-tap call.",
+    color: "from-lime-500/10 to-lime-500/5",
+    border: "border-lime-500/15",
+    iconColor: "text-lime-400",
+    iconBg: "bg-lime-500/10",
+    glow: "rgba(132,204,22,0.12)",
   },
 ];
 
@@ -121,7 +182,7 @@ export default function FeaturesSection() {
             <span className="text-gradient-brand">Go Qatar for</span>
           </h2>
           <p className="text-white/50 text-lg max-w-xl mx-auto">
-            Addresses, metro, news and rates — in one app.
+            Addresses, metro, prayer times, weather, gold and more — in one app.
           </p>
         </AnimateIn>
 
@@ -194,7 +255,7 @@ export default function FeaturesSection() {
             </m.div>
           </AnimateIn>
 
-          {/* Bottom row — 4 equal cards */}
+          {/* Bottom rows — 4 cards per row */}
           <StaggerContainer className="sm:col-span-2 lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" staggerMs={80}>
             {rest.map((feat) => (
               <StaggerItem key={feat.title}>

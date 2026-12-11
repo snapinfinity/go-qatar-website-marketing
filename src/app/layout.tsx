@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | Go Qatar",
   },
   description:
-    "Find any building from its blue plate, plan Doha Metro journeys, and read Qatar news. Free on iOS and Android.",
+    "Find any building from its blue plate, plan Doha Metro trips, and check prayer times, weather, gold rates and Qatar news. Free on iOS and Android.",
   keywords: [
     "Qatar navigation",
     "Qatar address finder",
@@ -40,6 +40,13 @@ export const metadata: Metadata = {
     "Doha Metro map",
     "QAR exchange rate",
     "Qatar news",
+    "Qatar prayer times",
+    "Qibla direction Qatar",
+    "mosque near me Qatar",
+    "Qatar weather",
+    "gold rate Qatar",
+    "Woqod petrol station",
+    "cheap flights from Doha",
   ],
   authors: [{ name: "Snap Infinity", url: "https://snapinfinity.com" }],
   creator: "Snap Infinity",
@@ -53,7 +60,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Go Qatar — Find Any Address, Metro & News in Qatar",
     description:
-      "Find any building from its blue plate, plan Doha Metro journeys, and read Qatar news. Free on iOS and Android.",
+      "Find any building from its blue plate, plan Doha Metro trips, and check prayer times, weather, gold rates and Qatar news. Free on iOS and Android.",
     url: BASE_URL,
     siteName: "Go Qatar",
     type: "website",
@@ -72,7 +79,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Go Qatar — Find Any Address, Metro & News in Qatar",
     description:
-      "Find any building from its blue plate, plan Doha Metro journeys, and read Qatar news. Free on iOS and Android.",
+      "Find any building from its blue plate, plan Doha Metro trips, and check prayer times, weather, gold rates and Qatar news. Free on iOS and Android.",
     images: ["/og-image.png"],
   },
 

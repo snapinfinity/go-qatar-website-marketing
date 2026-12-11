@@ -7,6 +7,7 @@ const footerLinks = {
     { label: "Features", href: "/#features" },
     { label: "How It Works", href: "/#how-it-works" },
     { label: "News", href: "/#news" },
+    { label: "Builder", href: "/#builder" },
     { label: "Download", href: "/#download" },
   ],
   Legal: [

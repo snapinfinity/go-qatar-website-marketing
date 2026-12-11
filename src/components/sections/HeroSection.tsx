@@ -29,8 +29,8 @@ export default function HeroSection() {
 
             <p className="mt-5 max-w-[34rem] text-white/70 text-lg leading-relaxed">
               Type the zone, street and building numbers and get the exact
-              building on the map. Plus Doha Metro, Qatar news and QAR
-              exchange rates — in one free app.
+              building on the map. Plus Doha Metro, prayer times, weather,
+              gold rates, Qatar news and more — in one free app.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
