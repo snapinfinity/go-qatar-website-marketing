@@ -27,6 +27,9 @@ const chip = (on: boolean) =>
 
 type Status = "idle" | "loading" | "success" | "error";
 
+// In form order, so the first invalid one is the one the user reaches first.
+const REQUIRED = ["project", "description", "name", "email"] as const;
+
 function Step({ n, title, hint, children }: { n: number; title: string; hint?: string; children: React.ReactNode }) {
   return (
     <fieldset className="space-y-3 min-w-0">
@@ -50,7 +53,15 @@ export default function BuilderSection() {
   const [status, setStatus] = useState<Status>("idle");
   const [serverMsg, setServerMsg] = useState("");
 
-  const set = (k: keyof typeof form) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
+  const set = (k: keyof typeof form) => (v: string) => {
+    setForm((f) => ({ ...f, [k]: v }));
+    setErrors((e) => {
+      if (!e[k]) return e;
+      const next = { ...e };
+      delete next[k];
+      return next;
+    });
+  };
   const toggleFeature = (f: string) =>
     setFeatures((fs) => (fs.includes(f) ? fs.filter((x) => x !== f) : [...fs, f]));
 
@@ -67,7 +78,13 @@ export default function BuilderSection() {
     e.preventDefault();
     const errs = validate();
     setErrors(errs);
-    if (Object.keys(errs).length) return;
+    const first = REQUIRED.find((k) => errs[k]);
+    if (first) {
+      const el = document.getElementById(`builder-${first}`);
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+      el?.focus({ preventScroll: true });
+      return;
+    }
     setStatus("loading");
 
     const message = [
@@ -105,10 +122,18 @@ export default function BuilderSection() {
     }
   }
 
-  const err = (k: string) => errors[k] && <p className="text-red-400 text-xs mt-1">{errors[k]}</p>;
+  const err = (k: string) => errors[k] && <p id={`builder-${k}-error`} className="text-red-400 text-xs mt-1">{errors[k]}</p>;
+  // id, aria wiring and a red outline for a required field
+  const field = (k: string) => ({
+    id: `builder-${k}`,
+    "aria-invalid": !!errors[k],
+    "aria-describedby": errors[k] ? `builder-${k}-error` : undefined,
+    className: `${inputClass} mt-1 ${errors[k] ? "border-red-400/70" : ""}`,
+  });
+  const errorCount = Object.keys(errors).length;
 
   return (
-    <section id="builder" className="py-24 relative overflow-hidden">
+    <section id="builder" className="py-24 relative overflow-clip">
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand/[0.08] rounded-full blur-[120px] pointer-events-none" />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[0.8fr_1.2fr] gap-12 items-start">
@@ -159,12 +184,12 @@ export default function BuilderSection() {
               <Step n={2} title="Describe your idea">
                 <label className="block">
                   <span className="text-white/60 text-xs">Project name</span>
-                  <input className={`${inputClass} mt-1`} value={form.project} onChange={(e) => set("project")(e.target.value)} maxLength={100} />
+                  <input {...field("project")} value={form.project} onChange={(e) => set("project")(e.target.value)} maxLength={100} />
                   {err("project")}
                 </label>
                 <label className="block">
                   <span className="text-white/60 text-xs">Full description</span>
-                  <textarea className={`${inputClass} mt-1 min-h-[120px]`} value={form.description} maxLength={1000}
+                  <textarea {...field("description")} rows={5} value={form.description} maxLength={1000}
                     placeholder="Who uses it, what they do, what you need to manage" onChange={(e) => set("description")(e.target.value)} />
                   <div className="flex justify-between">{err("description") || <span />}<span className="text-white/30 text-xs mt-1">{form.description.length} / 1000</span></div>
                 </label>
@@ -206,12 +231,12 @@ export default function BuilderSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <label className="block">
                     <span className="text-white/60 text-xs">Full name</span>
-                    <input className={`${inputClass} mt-1`} value={form.name} autoComplete="name" onChange={(e) => set("name")(e.target.value)} />
+                    <input {...field("name")} value={form.name} autoComplete="name" onChange={(e) => set("name")(e.target.value)} />
                     {err("name")}
                   </label>
                   <label className="block">
                     <span className="text-white/60 text-xs">Email</span>
-                    <input type="email" className={`${inputClass} mt-1`} value={form.email} autoComplete="email" onChange={(e) => set("email")(e.target.value)} />
+                    <input type="email" {...field("email")} value={form.email} autoComplete="email" onChange={(e) => set("email")(e.target.value)} />
                     {err("email")}
                   </label>
                   <label className="block sm:col-span-2">
@@ -224,6 +249,11 @@ export default function BuilderSection() {
                 </div>
               </Step>
 
+              {errorCount > 0 && (
+                <p className="text-red-400 text-sm" role="alert">
+                  {errorCount === 1 ? "1 field needs" : `${errorCount} fields need`} your attention above.
+                </p>
+              )}
               {status === "error" && <p className="text-red-400 text-sm" role="alert">{serverMsg}</p>}
 
               <button type="submit" disabled={status === "loading"}
