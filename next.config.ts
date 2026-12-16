@@ -24,9 +24,9 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com",
+  "img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://firebasestorage.googleapis.com",
   "font-src 'self' data:",
-  `connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.analytics.google.com${isDev ? " ws:" : ""}`,
+  `connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.analytics.google.com https://goqatar-api-764248042272.me-central1.run.app${isDev ? " ws:" : ""}`,
   // 'none' blocked Google's own Tag Assistant debugger, which embeds a live
   // preview of the connected page in an iframe to establish its debug
   // session — a bare 'none' silently breaks that handshake (generic
@@ -74,6 +74,11 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: securityHeaders,
+      },
+      // iPhones read this file only as JSON
+      {
+        source: "/.well-known/apple-app-site-association",
+        headers: [{ key: "Content-Type", value: "application/json" }],
       },
     ];
   },

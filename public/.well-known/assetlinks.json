@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.snapinfinity.goqatar",
+      "sha256_cert_fingerprints": [
+        "3F:60:43:45:19:2F:5F:45:11:CE:87:73:2D:0F:3C:65:6E:8C:96:50:08:1F:67:6D:E1:01:B2:1C:77:E9:E8:DC"
+      ]
+    }
+  }
+]
