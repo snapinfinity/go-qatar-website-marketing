@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const p = await getPost(id);
   if (!p) {
     return {
-      title: "Food in Qatar",
+      title: "Food in Qatar — Go Qatar",
       description: "Real dishes, real photos, rated by people in Qatar. On the Go Qatar app.",
       robots: { index: false },
     };
@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const title = `${p.dish_name} at ${p.restaurant.name}`;
   const description = `${stars(p.rating)}${price(p)}${p.note ? ` · ${p.note.split("\n")[0]}` : ""}`;
   return {
-    title,
+    title: `${title} — Go Qatar`,
     description,
     alternates: { canonical: `/food/${id}` },
     openGraph: { title, description, url: `/food/${id}`, type: "article", images: [{ url: p.photo_url, alt: title }] },
