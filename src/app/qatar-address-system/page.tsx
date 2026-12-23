@@ -7,7 +7,7 @@ import pageDates from "@/lib/pageDates.json";
 import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/storeLinks";
 
 const PAGE_URL = "https://goqatar.app/qatar-address-system";
-const TITLE = "How Qatar Addresses Work: Zone, Street & Building";
+const TITLE = "How Qatar Addresses Work: Zone, Street & Building — Go Qatar";
 const DESCRIPTION =
   "Qatar addresses are three numbers on a blue plate: zone, street and building. Learn to read one, with the worked example Zone 25, Street 330, Building 12.";
 

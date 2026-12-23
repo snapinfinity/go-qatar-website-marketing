@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
     default: "Go Qatar — Find Any Address, Metro & News in Qatar",
-    template: "%s | Go Qatar",
+    template: "%s", // every page title already ends in the brand
   },
   description:
     "Find any building from its blue plate, plan Doha Metro trips, and check prayer times, weather, gold rates and Qatar news. Free on iOS and Android.",
