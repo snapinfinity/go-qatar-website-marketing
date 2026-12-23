@@ -7,7 +7,7 @@ const BASE_URL = "https://goqatar.app";
 // by scripts/generate-page-dates.mjs from the last commit touching each
 // route's content files. Don't hardcode dates here again — they went stale by
 // two months last time, which trains search engines to ignore our lastmod.
-const routes = ["/", "/contact", "/privacy-policy", "/terms"] as const;
+const routes = ["/", "/qatar-address-system", "/contact", "/privacy-policy", "/terms"] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({

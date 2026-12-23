@@ -28,6 +28,7 @@ const OUT_FILE = path.join(process.cwd(), "src", "lib", "pageDates.json");
 // route -> paths whose last commit defines that route's content date
 const ROUTE_SOURCES = {
   "/": ["src/app/page.tsx", "src/components/sections"],
+  "/qatar-address-system": ["src/app/qatar-address-system", "src/components/ui/BluePlate.tsx"],
   "/contact": ["src/app/contact"],
   "/privacy-policy": ["src/app/privacy-policy"],
   "/terms": ["src/app/terms"],

@@ -6,6 +6,7 @@ const footerLinks = {
   Product: [
     { label: "Features", href: "/#features" },
     { label: "How It Works", href: "/#how-it-works" },
+    { label: "Qatar Address System", href: "/qatar-address-system" },
     { label: "News", href: "/#news" },
     { label: "Builder", href: "/#builder" },
     { label: "Download", href: "/#download" },
