@@ -114,6 +114,14 @@ export default function HowItWorksSection() {
             <p className="text-center text-white/35 text-xs mt-5">
               Simply enter these 3 numbers and Go Qatar finds your exact location
             </p>
+            <p className="text-center text-sm mt-4">
+              <a
+                href="/qatar-address-system"
+                className="text-brand-light hover:text-white underline underline-offset-4 transition-colors duration-200"
+              >
+                How to read a Qatar blue address plate
+              </a>
+            </p>
           </div>
         </AnimateIn>
       </div>
