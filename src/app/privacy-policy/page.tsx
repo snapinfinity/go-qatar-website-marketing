@@ -48,7 +48,7 @@ const sections = [
     number: "01",
     title: "Information We Collect",
     content:
-      "When you create an account, we collect the information provided through Google Sign-In or Apple Sign-In, such as your name, email address, and profile picture. When you use navigation and address lookup, we process your device location to show relevant results. Your favorite locations and recent search history are stored locally on your device to provide a personalized experience.",
+      "When you create an account, we collect the information provided through Google Sign-In or Apple Sign-In, such as your name, email address, and profile picture. When you use navigation and address lookup, we process your device location to show relevant results. Your saved favorites and address searches are stored on your device and synced to Go Qatar servers, so they are there when you sign in again. If you post to Food or Places, we store what you share: photos, ratings, reviews, comments, the places you mark as visited and the places you suggest. Your posts are shown to other Go Qatar users with the name and picture on your profile, and anyone with the link to a dish you share can see it on this website. If you invite friends, we store who joined with your code and a random ID for the app on each phone, so the same phone can’t join twice. Your first name is shown on your invite link’s page and to the person who invited you. When someone opens an invite link on this website, their internet (IP) address is kept for one hour so the app can find the invite once it is installed.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
         <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
@@ -92,7 +92,7 @@ const sections = [
     number: "05",
     title: "Information Sharing",
     content:
-      "We do not sell your personal information. We share information only with the service providers that help us operate Go Qatar — including Google (Sign-In, Google Maps Platform, and Google Analytics) and Apple (Sign-In) — and with vendors who process data on our behalf under confidentiality obligations. We may also disclose information where required by law.",
+      "We do not sell your personal information. We share information only with the service providers that help us operate Go Qatar — including Google (Sign-In, Google Maps Platform, and Google Analytics) and Apple (Sign-In) — and with vendors who process data on our behalf under confidentiality obligations. When you post a dish, the dish name you type may be sent to Google Cloud’s Vertex AI to match it to our list of dishes. We may also disclose information where required by law.",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
         <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z" />
@@ -182,7 +182,7 @@ export default function PrivacyPolicyPage() {
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
               <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z" />
             </svg>
-            Last updated: July 2026
+            Last updated: December 2026
           </div>
         </div>
       </section>

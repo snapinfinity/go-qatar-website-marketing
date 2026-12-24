@@ -3,7 +3,7 @@
     "details": [
       {
         "appIDs": ["T4ZQT758RR.com.snapinfinity.goqatar"],
-        "components": [{ "/": "/food/*" }, { "/": "/news/*" }]
+        "components": [{ "/": "/food/*" }, { "/": "/news/*" }, { "/": "/invite/*" }]
       }
     ]
   }

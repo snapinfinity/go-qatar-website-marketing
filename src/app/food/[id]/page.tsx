@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import OpenApp from "./OpenApp";
+import OpenApp from "@/components/ui/OpenApp";
 
 // A dish someone shared from the Go Qatar app. With the app installed the phone opens
 // it there and this page never loads; without it, this page shows the dish and sends
@@ -87,7 +87,7 @@ export default async function FoodPostPage({ params }: { params: Promise<{ id: s
             </p>
           </div>
         )}
-        <OpenApp postId={id} />
+        <OpenApp path={`/food/${id}`} visit={/^[a-f0-9]{24}$/.test(id) ? `${API}/links/${id}/visit` : undefined} />
       </div>
     </main>
   );
