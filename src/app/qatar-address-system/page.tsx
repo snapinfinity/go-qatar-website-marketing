@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BluePlate from "@/components/ui/BluePlate";
@@ -162,12 +163,12 @@ export default function QatarAddressSystemPage() {
             order, and the map moves to that exact building. From there you can
             open it in Apple Maps, Google Maps or Waze, copy it, share it, or
             save it to your favourites. The{" "}
-            <a
+            <Link
               href="/#how-it-works"
               className="text-brand-light hover:text-white underline underline-offset-4 transition-colors duration-200"
             >
               three steps for finding an address in the app
-            </a>{" "}
+            </Link>{" "}
             follow the plate exactly.
           </p>
 
@@ -216,7 +217,7 @@ export default function QatarAddressSystemPage() {
 
           <p className="text-white/55 leading-relaxed mb-12">
             Addresses written this way turn up everywhere in daily life in Qatar:
-            on delivery forms, on a mosque's sign, on a contract. Go Qatar also
+            on delivery forms, on a mosque&apos;s sign, on a contract. Go Qatar also
             lists the blue-plate address of nearby mosques and Woqod petrol
             stations, so the same three numbers work across the app. Something
             looks off?{" "}
