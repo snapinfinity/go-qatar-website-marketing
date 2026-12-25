@@ -1,7 +1,7 @@
 ---
-last-updated: 2026-08-21 15:46
+last-updated: 2026-12-25
 canonical-url: https://goqatar.app
-progress: 28/38
+progress: 29/39
 health-score: 70 (2026-07-25, +13 vs 2026-07-21)
 ---
 
@@ -10,7 +10,7 @@ health-score: 70 (2026-07-25, +13 vs 2026-07-21)
 **Project:** go-qatar-website-marketing
 **URL:** https://goqatar.app
 **Health score:** 70 (2026-07-25, +13 vs 2026-07-21)
-**Progress:** 28 / 38 complete
+**Progress:** 29 / 39 complete
 **Remaining:** 10 items
 
 
@@ -36,3 +36,6 @@ Add HowTo JSON-LD to the 'How It Works' 3-step section; add homepage WebPage nod
 - [x] fix-json-ld-datemodified-2025-06-to-real-yyyy-mm-dd-on-privacy-policy-and-terms-add-instagram-to-organization-sameas — Fix JSON-LD dateModified '2025-06' to real YYYY-MM-DD on /privacy-policy and /terms; add Instagram to Organization sameAs (verified live: signal 2025-06 absent) (15:39)
 - [~] add-last-updated-field-license-line-to-llms-txt — Add Last-Updated field + license line to llms.txt (staged, awaiting verify) (15:45)
 - [x] add-last-updated-field-license-line-to-llms-txt — Add Last-Updated field + license line to llms.txt (verified live: signal ^License:  present) (15:46)
+
+## 2026-12-25
+- [x] remove-invented-news-headlines-fake-timestamps-from-homepage-newssection — Removed the three made-up headlines and the "2h/4h/6h ago" stamps from NewsSection; mockup now shows placeholder cards marked "Sample view" (not yet verified live)
