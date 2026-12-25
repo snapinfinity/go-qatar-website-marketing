@@ -3,12 +3,6 @@
 import { m } from "framer-motion";
 import AnimateIn from "@/components/ui/AnimateIn";
 
-const articles = [
-  { title: "Qatar National Day Celebrations Begin Across Doha", category: "Qatar", time: "2h ago" },
-  { title: "Lusail City Expansion Project Reaches New Milestone", category: "Business", time: "4h ago" },
-  { title: "Qatar Airways Launches New European Route", category: "General", time: "6h ago" },
-];
-
 const categories = ["All", "Qatar", "Business", "Sports", "Technology", "World"];
 
 export default function NewsSection() {
@@ -44,8 +38,11 @@ export default function NewsSection() {
             >
               {/* Header */}
               <div className="px-5 pt-5 pb-3">
-                <div className="mb-4">
+                <div className="mb-4 flex items-center justify-between gap-3">
                   <span className="text-white font-bold text-base">Qatar News</span>
+                  <span className="text-white/40 text-[10px] font-semibold uppercase tracking-[0.15em]">
+                    Sample view
+                  </span>
                 </div>
 
                 {/* Category chips */}
@@ -63,9 +60,9 @@ export default function NewsSection() {
                 </div>
               </div>
 
-              {/* News cards */}
-              <div className="px-4 pb-5 space-y-3">
-                {articles.map((article, i) => (
+              {/* Placeholder cards: the real headlines live in the app, not here */}
+              <div className="px-4 pb-5 space-y-3" aria-hidden="true">
+                {[0, 1, 2].map((i) => (
                   <div key={i} className="p-3.5 bg-field rounded-2xl flex gap-3 items-start">
                     <div
                       className="w-16 h-16 rounded-xl shrink-0 flex items-center justify-center"
@@ -75,12 +72,10 @@ export default function NewsSection() {
                         <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z" />
                       </svg>
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-white text-sm font-medium leading-snug mb-1.5 line-clamp-2">{article.title}</p>
-                      <div className="flex items-center gap-2">
-                        <span className="text-brand-light text-[10px] font-semibold bg-brand/20 px-1.5 py-0.5 rounded-md">{article.category}</span>
-                        <span className="text-white/30 text-[10px]">{article.time}</span>
-                      </div>
+                    <div className="flex-1 min-w-0 space-y-2 pt-1">
+                      <div className="h-2.5 rounded-full bg-white/[0.12]" />
+                      <div className="h-2.5 rounded-full bg-white/[0.12] w-3/4" />
+                      <div className="h-2.5 rounded-full bg-brand/20 w-1/3" />
                     </div>
                   </div>
                 ))}
