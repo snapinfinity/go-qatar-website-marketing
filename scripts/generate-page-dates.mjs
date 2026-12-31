@@ -29,6 +29,8 @@ const OUT_FILE = path.join(process.cwd(), "src", "lib", "pageDates.json");
 const ROUTE_SOURCES = {
   "/": ["src/app/page.tsx", "src/components/sections"],
   "/qatar-address-system": ["src/app/qatar-address-system", "src/components/ui/BluePlate.tsx"],
+  "/doha-metro": ["src/app/doha-metro"],
+  "/friday-prayer-qatar": ["src/app/friday-prayer-qatar"],
   "/contact": ["src/app/contact"],
   "/privacy-policy": ["src/app/privacy-policy"],
   "/terms": ["src/app/terms"],

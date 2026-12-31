@@ -21,7 +21,7 @@ export default function Navbar() {
   const router = useRouter();
 
   const handleDownload = () => {
-    const storeLink = getDeviceStoreLink();
+    const storeLink = getDeviceStoreLink("navbar");
     if (storeLink) {
       window.open(storeLink, "_blank", "noopener,noreferrer");
     } else {

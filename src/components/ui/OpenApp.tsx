@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/storeLinks";
+import { APP_STORE_URL, playStoreUrl } from "@/lib/storeLinks";
 
 const PACKAGE = "com.snapinfinity.goqatar";
 
@@ -9,7 +9,7 @@ const PACKAGE = "com.snapinfinity.goqatar";
  * App Store, and first posts to [visit] so the app opens the same thing once it's installed. */
 export default function OpenApp({ path, visit }: { path: string; visit?: string }) {
   const [os, setOs] = useState<"android" | "ios" | null>(null);
-  const play = PLAY_STORE_URL;
+  const play = playStoreUrl(path.startsWith("/invite") ? "invite" : "food");
   const intent =
     `intent://goqatar.app${path}#Intent;scheme=https;package=${PACKAGE};` +
     `S.browser_fallback_url=${encodeURIComponent(play)};end`;

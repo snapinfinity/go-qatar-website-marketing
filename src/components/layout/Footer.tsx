@@ -1,12 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/storeLinks";
+import { APP_STORE_URL, INSTAGRAM_URL, playStoreUrl } from "@/lib/storeLinks";
 
 const footerLinks = {
   Product: [
     { label: "Features", href: "/#features" },
     { label: "How It Works", href: "/#how-it-works" },
     { label: "Qatar Address System", href: "/qatar-address-system" },
+    { label: "Doha Metro Guide", href: "/doha-metro" },
+    { label: "Friday Prayer Guide", href: "/friday-prayer-qatar" },
     { label: "News", href: "/#news" },
     { label: "Builder", href: "/#builder" },
     { label: "Download", href: "/#download" },
@@ -76,7 +78,7 @@ export default function Footer() {
 
               {/* Google Play */}
               <a
-                href={PLAY_STORE_URL}
+                href={playStoreUrl("footer")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2 px-3 py-2 bg-glass rounded-lg border border-white/08 hover:border-brand-light/30 transition-all"
@@ -95,6 +97,20 @@ export default function Footer() {
                 </span>
               </a>
             </div>
+
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 mt-4 text-white/60 hover:text-white text-sm transition-colors duration-200"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" />
+              </svg>
+              Follow @goqatar.app on Instagram
+            </a>
           </div>
 
           {/* Links */}

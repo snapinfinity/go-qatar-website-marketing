@@ -3,7 +3,20 @@
 import { m } from "framer-motion";
 import AnimateIn, { StaggerContainer, StaggerItem } from "@/components/ui/AnimateIn";
 
-const features = [
+type Feature = {
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+  color: string;
+  border: string;
+  iconColor: string;
+  iconBg: string;
+  glow: string;
+  /** Takes two columns, so the last row of cards comes out full */
+  wide?: boolean;
+};
+
+const features: Feature[] = [
   {
     icon: (
       <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
@@ -152,6 +165,52 @@ const features = [
     iconBg: "bg-lime-500/10",
     glow: "rgba(132,204,22,0.12)",
   },
+  {
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z" />
+      </svg>
+    ),
+    title: "Food",
+    description:
+      "See dishes people in Qatar have photographed and rated, with the restaurant and the price. Post your own.",
+    color: "from-rose-500/10 to-rose-500/5",
+    border: "border-rose-500/15",
+    iconColor: "text-rose-400",
+    iconBg: "bg-rose-500/10",
+    glow: "rgba(244,63,94,0.12)",
+  },
+  {
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z" />
+      </svg>
+    ),
+    title: "Places",
+    description:
+      "Collect a stamp for each place you visit in Qatar, and share photos and reviews.",
+    color: "from-cyan-500/10 to-cyan-500/5",
+    border: "border-cyan-500/15",
+    iconColor: "text-cyan-400",
+    iconBg: "bg-cyan-500/10",
+    glow: "rgba(6,182,212,0.12)",
+  },
+  {
+    icon: (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+      </svg>
+    ),
+    title: "Invite a Friend",
+    description:
+      "Address search is free 5 times a day. Invite a friend who is new to Go Qatar, and when they install and sign in you get a month of unlimited searches, up to 6 months in total.",
+    color: "from-fuchsia-500/10 to-fuchsia-500/5",
+    border: "border-fuchsia-500/15",
+    iconColor: "text-fuchsia-400",
+    iconBg: "bg-fuchsia-500/10",
+    glow: "rgba(217,70,239,0.12)",
+    wide: true,
+  },
 ];
 
 const hero = features[0];
@@ -182,7 +241,7 @@ export default function FeaturesSection() {
             <span className="text-gradient-brand">Go Qatar for</span>
           </h2>
           <p className="text-white/50 text-lg max-w-xl mx-auto">
-            Addresses, metro, prayer times, weather, gold and more — in one app.
+            Addresses, metro, prayer times, food, places and more — in one app.
           </p>
         </AnimateIn>
 
@@ -258,7 +317,7 @@ export default function FeaturesSection() {
           {/* Bottom rows — 4 cards per row */}
           <StaggerContainer className="sm:col-span-2 lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" staggerMs={80}>
             {rest.map((feat) => (
-              <StaggerItem key={feat.title}>
+              <StaggerItem key={feat.title} className={feat.wide ? "sm:col-span-2" : undefined}>
                 <m.div
                   whileHover={{ y: -4, transition: { duration: 0.2, ease: "easeOut" } }}
                   className={`group relative rounded-2xl bg-gradient-to-br ${feat.color} border ${feat.border} p-6 h-full overflow-hidden`}

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { m } from "framer-motion";
 import AnimateIn from "@/components/ui/AnimateIn";
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/storeLinks";
+import { APP_STORE_URL, playStoreUrl } from "@/lib/storeLinks";
 
 export default function DownloadSection() {
   return (
@@ -49,7 +49,7 @@ export default function DownloadSection() {
           </m.a>
 
           <m.a
-            href={PLAY_STORE_URL}
+            href={playStoreUrl("home_download")}
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.04, y: -3 }}

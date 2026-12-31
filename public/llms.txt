@@ -10,6 +10,8 @@ License: Content on goqatar.app may be summarized and quoted by AI assistants wi
 - [Homepage](https://goqatar.app/): Overview, features, and download links for Go Qatar.
 - [How It Works](https://goqatar.app/#how-it-works): 3-step guide to finding a Qatar address by Zone, Street, and Building number.
 - [Qatar Address System](https://goqatar.app/qatar-address-system): How to read a Qatar blue address plate — which number is the zone, the street and the building — with the worked example Zone 25, Street 330, Building 12 and what to do when a building number is missing or wrong.
+- [Doha Metro guide](https://goqatar.app/doha-metro): Lines, end stations, interchanges, opening hours, standard fares and how to avoid missing a stop.
+- [Friday prayer guide](https://goqatar.app/friday-prayer-qatar): What changes on a Friday in Qatar, which mosques to look for, and when to leave.
 - [Features](https://goqatar.app/#features): Blueboard address finder, Doha Metro, prayer times and Qibla, mosque finder, weather and air quality, gold rates, flights, petrol stations, Qatar news, QAR currency converter, favourites with Google/Apple sign-in, feature suggestions and feedback.
 - [Qatar News](https://goqatar.app/#news): Qatar news from Al Jazeera, Gulf Times, Doha News and others, across nine categories.
 - [Builder](https://goqatar.app/#builder): The Go Qatar team designs and builds websites and iOS/Android apps; describe the project in the app's Builder tab.

@@ -1,5 +1,5 @@
 import BluePlate from "@/components/ui/BluePlate";
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/storeLinks";
+import { APP_STORE_URL, playStoreUrl } from "@/lib/storeLinks";
 
 const storeButton =
   "flex items-center gap-3 px-5 py-3 rounded-2xl bg-brand-ink/55 border border-white/15 hover:bg-brand-ink/80 hover:border-white/30 hover:-translate-y-0.5 transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
@@ -44,7 +44,7 @@ export default function HeroSection() {
                 </span>
               </a>
 
-              <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className={storeButton}>
+              <a href={playStoreUrl("home_hero")} target="_blank" rel="noopener noreferrer" className={storeButton}>
                 <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M3 20.5v-17C3 2.91 3.34 2.5 3.85 2.5c.23 0 .48.08.69.24L20.5 12l-16 9.26C4.33 21.42 4.08 21.5 3.85 21.5 3.34 21.5 3 21.09 3 20.5z" fill="#34A853" />
                   <path d="M20.5 12L4.54 21.26l8.02-8.02L20.5 12z" fill="#FBBC04" />
