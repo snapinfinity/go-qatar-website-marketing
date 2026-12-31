@@ -54,3 +54,10 @@ Append entries in this format:
 - **Visual impact:** None expected. Verified on `next start`: stylesheet flips to `media="all"` with 529 rules, body background renders from the full sheet, React hydrates, GTM loads, 0 elements with an `onload` attribute, no CSP violations. Also verified in `next dev` (9 sections render + hydrate), since a previous CSP change silently broke dev hydration.
 - **Review URL:** https://goqatar.app (after deploy — confirm the page is fully styled, not just critical-CSS styled)
 - **Reviewed?** [ ]
+
+## 2026-12-31 — New app features on the homepage, two search guides, Instagram link
+- **Change:** Added Food, Places and Invite a Friend cards to Features; new pages /doha-metro and /friday-prayer-qatar; Instagram link and guide links in the footer; Google Play links now carry a source tag.
+- **Files:** src/components/sections/FeaturesSection.tsx, src/components/layout/GuidePage.tsx, src/components/layout/Footer.tsx, src/app/doha-metro, src/app/friday-prayer-qatar, src/lib/storeLinks.ts
+- **Visual impact:** One more row of feature cards, a longer footer, two new pages.
+- **Review URL:** https://goqatar.app , https://goqatar.app/doha-metro , https://goqatar.app/friday-prayer-qatar
+- **Reviewed?** [ ]

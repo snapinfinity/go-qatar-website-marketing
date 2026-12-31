@@ -192,6 +192,13 @@ Mark done with `seo-tracker done <id>`.
   - priority: low
   - created: 2026-07-25
 
+- [x] **Remove invented news headlines + fake '2h ago' timestamps from homepage NewsSection; label the mockup 'Sample view' with placeholder cards**
+  - id: remove-invented-news-headlines-fake-timestamps-from-homepage-newssection-label-mockup-sample-view
+  - type: auto
+  - category: content
+  - priority: medium
+  - created: 2026-12-25
+
 - [ ] **Add IndexNow key file for push indexing to Bing/Yandex/Naver**
   - id: add-indexnow-key-file-for-push-indexing-to-bing-yandex-naver
   - type: auto

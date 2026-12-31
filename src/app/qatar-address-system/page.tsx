@@ -5,7 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BluePlate from "@/components/ui/BluePlate";
 import pageDates from "@/lib/pageDates.json";
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/storeLinks";
+import { APP_STORE_URL, playStoreUrl } from "@/lib/storeLinks";
 
 const PAGE_URL = "https://goqatar.app/qatar-address-system";
 const TITLE = "How Qatar Addresses Work: Zone, Street & Building — Go Qatar";
@@ -250,7 +250,7 @@ export default function QatarAddressSystemPage() {
                 </span>
               </a>
 
-              <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className={storeButton}>
+              <a href={playStoreUrl("address_page")} target="_blank" rel="noopener noreferrer" className={storeButton}>
                 <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M3 20.5v-17C3 2.91 3.34 2.5 3.85 2.5c.23 0 .48.08.69.24L20.5 12l-16 9.26C4.33 21.42 4.08 21.5 3.85 21.5 3.34 21.5 3 21.09 3 20.5z" fill="#34A853" />
                   <path d="M20.5 12L4.54 21.26l8.02-8.02L20.5 12z" fill="#FBBC04" />

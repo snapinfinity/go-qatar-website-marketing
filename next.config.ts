@@ -20,13 +20,16 @@ const isDev = process.env.NODE_ENV !== "production";
 //     the homepage alone) and the critical CSS is an inline <style> block.
 //     Hashes can't cover attribute values that change every frame.
 // What IS enforced instead: script-src-attr 'none' below.
+// Both API hosts in connect-src are needed: /food pages call me-central1 and
+// /invite pages call asia-south1 (see the API constant in each page). When one
+// is missing, the visit call is blocked and invite codes never reach the app.
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com https://firebasestorage.googleapis.com",
   "font-src 'self' data:",
-  `connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.analytics.google.com https://goqatar-api-764248042272.me-central1.run.app${isDev ? " ws:" : ""}`,
+  `connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.analytics.google.com https://goqatar-api-764248042272.me-central1.run.app https://goqatar-api-764248042272.asia-south1.run.app${isDev ? " ws:" : ""}`,
   // 'none' blocked Google's own Tag Assistant debugger, which embeds a live
   // preview of the connected page in an iframe to establish its debug
   // session — a bare 'none' silently breaks that handshake (generic
